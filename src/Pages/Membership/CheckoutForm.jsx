@@ -17,10 +17,9 @@ const CheckoutForm = () => {
     const elements = useElements();
     const axiosSecure = useAxiosSecure();
     const { user } = useAuth();
-    const pAmount = 100;
 
     useEffect(() => {
-        axiosSecure.post("/create-payment-intent", { price: pAmount })
+        axiosSecure.post("/create-payment-intent")
             .then(res => {
                 setClientSecret(res.data.clientSecret);
             });
@@ -72,7 +71,7 @@ const CheckoutForm = () => {
             setTimeout(() => navigate('/'), 2200);
         } else {
             if (paymentIntent.status === 'succeeded') {
-                axiosSecure.patch(`/users/${user.email}`)
+                axiosSecure.patch(`/users/${user.email}`, { paymentIntentId: paymentIntent.id })
                     .then(res => {
                         if (res.data.modifiedCount > 0) {
                             Swal.fire({

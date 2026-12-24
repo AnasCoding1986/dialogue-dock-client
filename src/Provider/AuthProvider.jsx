@@ -47,24 +47,24 @@ const AuthProvider = ({ children }) => {
     }
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, currentUser => {
-            setUser(currentUser);
-            console.log('current user', currentUser);
+        const unsubscribe = onAuthStateChanged(auth, async currentUser => {
             if (currentUser) {
-                // get token and store client
-                const userInfo = { email: currentUser.email };
-                axiosPublic.post('/jwt', userInfo)
-                    .then(res => {
-                        if (res.data.token) {
-                            localStorage.setItem('access-token', res.data.token);
-                            console.log('token okay');
-                        }
-                    })
+                // Trade the Firebase ID token for an API token before showing the user as
+                // signed in, so the first secure requests already carry it.
+                try {
+                    const idToken = await currentUser.getIdToken();
+                    const res = await axiosPublic.post('/jwt', { idToken });
+                    localStorage.setItem('access-token', res.data.token);
+                } catch (err) {
+                    localStorage.removeItem('access-token');
+                    console.error('Could not get an API token:', err);
+                }
             } else {
-                // todo: remove token (if token stored in the client side/local storage/catching/in memory)
                 localStorage.removeItem('access-token');
-                console.log('token not working okay');
             }
+            // Ignore the result if the account changed while waiting.
+            if (auth.currentUser?.uid !== currentUser?.uid) return;
+            setUser(currentUser);
             setLoading(false);
         });
         return () => {
