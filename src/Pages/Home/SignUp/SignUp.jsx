@@ -94,7 +94,7 @@ const SignUp = () => {
                         >
                             <div className="absolute inset-0 bg-secondary/30 mix-blend-multiply"></div>
                             <div className="absolute bottom-10 left-10 text-white z-10">
-                                <h2 className="text-4xl font-bold font-montserrat mb-2">Join Us!</h2>
+                                <h2 className="text-4xl font-bold text-white font-montserrat mb-2">Join Us!</h2>
                                 <p className="text-gray-100">Become a part of our growing community today.</p>
                             </div>
                         </div>

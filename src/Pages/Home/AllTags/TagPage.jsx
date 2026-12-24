@@ -32,7 +32,7 @@ const TagPage = () => {
                     transition={{ duration: 0.6 }}
                 >
                     <p className="text-sm uppercase tracking-widest text-gray-200 mb-3">Browsing by topic</p>
-                    <h1 className="text-5xl md:text-6xl font-bold capitalize font-montserrat">
+                    <h1 className="text-5xl md:text-6xl font-bold text-white capitalize font-montserrat">
                         #{tagName}
                     </h1>
                     <p className="text-gray-200 mt-4 text-lg">

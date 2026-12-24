@@ -67,7 +67,7 @@ const Pricing = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
                 >
-                    <h1 className="text-5xl md:text-6xl font-bold mb-6">
+                    <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
                         Choose Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-white">Plan</span>
                     </h1>
                     <p className="text-xl text-gray-200 max-w-2xl mx-auto">
@@ -194,7 +194,7 @@ const Pricing = () => {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                 >
-                    <h2 className="text-4xl md:text-5xl font-bold mb-6">Still Have Questions?</h2>
+                    <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Still Have Questions?</h2>
                     <p className="text-xl mb-8 text-gray-100">
                         Our support team is here to help you choose the perfect plan.
                     </p>

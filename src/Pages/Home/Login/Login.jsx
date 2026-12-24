@@ -108,7 +108,7 @@ const Login = () => {
                         >
                             <div className="absolute inset-0 bg-primary/50 mix-blend-multiply"></div>
                             <div className="absolute bottom-10 left-10 text-white z-10">
-                                <h2 className="text-4xl font-bold font-montserrat mb-2">Welcome Back!</h2>
+                                <h2 className="text-4xl font-bold text-white font-montserrat mb-2">Welcome Back!</h2>
                                 <p className="text-gray-200">Sign in to continue your journey with DialogueDock.</p>
                             </div>
                         </div>

@@ -96,7 +96,7 @@ const DashboardHome = () => {
                 >
                     <div className="flex flex-col items-center text-center sm:flex-row sm:items-center sm:justify-between sm:text-left gap-4">
                         <div>
-                            <h1 className="text-3xl md:text-4xl font-bold font-montserrat mb-2">
+                            <h1 className="text-3xl md:text-4xl font-bold text-white font-montserrat mb-2">
                                 Welcome back, {user?.displayName || 'User'}! 👋
                             </h1>
                             <p className="text-blue-100 text-lg">
