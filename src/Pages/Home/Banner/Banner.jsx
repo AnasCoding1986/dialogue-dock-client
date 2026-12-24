@@ -125,7 +125,7 @@ const Banner = () => {
                 </motion.div>
 
                 {/* Staggered Headline */}
-                <div className="mb-6 flex flex-wrap justify-center gap-x-3 gap-y-1 sm:gap-x-5">
+                <h1 className="mb-6 flex flex-wrap justify-center gap-x-3 gap-y-1 sm:gap-x-5">
                     {headlineWords.map((word, i) => (
                         <motion.span
                             key={word}
@@ -141,7 +141,7 @@ const Banner = () => {
                             {word}
                         </motion.span>
                     ))}
-                </div>
+                </h1>
 
                 {/* Subheading */}
                 <motion.p
