@@ -9,7 +9,7 @@
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Firebase](https://img.shields.io/badge/Firebase-Auth-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/)
 
-🔗 **Live Site:** [https://ephemeral-cactus-81fe5b.netlify.app/](https://ephemeral-cactus-81fe5b.netlify.app/)
+🔗 **Live Site:** [https://dialoguedock.vercel.app/](https://dialoguedock.vercel.app/)
 
 </div>
 
