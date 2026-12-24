@@ -1,45 +1,16 @@
-import { useState, useEffect, useRef } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, useInView } from 'framer-motion';
+import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { IoArrowDown } from "react-icons/io5";
-import { HiOutlineUsers, HiOutlineChatBubbleLeftRight, HiOutlineSparkles } from "react-icons/hi2";
 
 const Banner = () => {
-    const navigate = useNavigate();
     const bannerRef = useRef(null);
-    const statsRef = useRef(null);
-    const isStatsInView = useInView(statsRef, { once: true });
 
     // Scroll-driven parallax
     const { scrollY } = useScroll();
     const bgY = useTransform(scrollY, [0, 700], [0, 250]);
     const contentOpacity = useTransform(scrollY, [0, 400], [1, 0]);
     const contentY = useTransform(scrollY, [0, 400], [0, -80]);
-
-    // Animated counter
-    const AnimatedCounter = ({ end, suffix = "", duration = 2000 }) => {
-        const [count, setCount] = useState(0);
-        const counterRef = useRef(null);
-        const isInView = useInView(counterRef, { once: true });
-
-        useEffect(() => {
-            if (!isInView) return;
-            let start = 0;
-            const increment = end / (duration / 16);
-            const timer = setInterval(() => {
-                start += increment;
-                if (start >= end) {
-                    setCount(end);
-                    clearInterval(timer);
-                } else {
-                    setCount(Math.floor(start));
-                }
-            }, 16);
-            return () => clearInterval(timer);
-        }, [isInView, end, duration]);
-
-        return <span ref={counterRef}>{count.toLocaleString()}{suffix}</span>;
-    };
 
     const tags = ['coding', 'travel', 'food', 'health', 'education'];
 
@@ -58,12 +29,6 @@ const Banner = () => {
             },
         }),
     };
-
-    const stats = [
-        { icon: HiOutlineUsers, value: 10, suffix: "K+", label: "Active Members" },
-        { icon: HiOutlineChatBubbleLeftRight, value: 50, suffix: "K+", label: "Posts Shared" },
-        { icon: HiOutlineSparkles, value: 100, suffix: "+", label: "Topics" },
-    ];
 
     return (
         <div
@@ -208,31 +173,6 @@ const Banner = () => {
                     >
                         Join the Community
                     </Link>
-                </motion.div>
-
-                {/* Stats */}
-                <motion.div
-                    ref={statsRef}
-                    className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-8 w-full max-w-2xl px-2 sm:px-0"
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.2, duration: 0.6 }}
-                >
-                    {stats.map((stat, i) => (
-                        <motion.div
-                            key={stat.label}
-                            className="stat-card"
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={isStatsInView ? { opacity: 1, y: 0 } : {}}
-                            transition={{ delay: 1.4 + i * 0.15, duration: 0.5 }}
-                        >
-                            <stat.icon className="text-secondary text-2xl mx-auto mb-2" />
-                            <p className="text-xl sm:text-2xl md:text-3xl font-bold text-white font-montserrat">
-                                <AnimatedCounter end={stat.value} suffix={stat.suffix} />
-                            </p>
-                            <p className="text-gray-400 text-[10px] sm:text-xs md:text-sm mt-1">{stat.label}</p>
-                        </motion.div>
-                    ))}
                 </motion.div>
 
                 {/* Trending Tags */}

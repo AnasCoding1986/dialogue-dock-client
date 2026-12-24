@@ -5,7 +5,7 @@ import { BiMessageSquareAdd } from 'react-icons/bi';
 import { MdManageAccounts } from 'react-icons/md';
 import useAuth from '../../../Hooks/useAuth';
 import useRole from '../../../Hooks/useRole';
-import useAllMsg from '../../../Hooks/useAllMsg';
+import useMyPosts from '../../../Hooks/useMyPosts';
 import { Helmet } from 'react-helmet-async';
 import DashboardStats from '../../../Components/DashboardStats/DashboardStats';
 import SingleMsg from '../../Home/AllMsg/SingleMsg';
@@ -13,15 +13,8 @@ import SingleMsg from '../../Home/AllMsg/SingleMsg';
 const DashboardHome = () => {
     const { user } = useAuth();
     const { isAdmin, isSuperAdmin } = useRole();
-    const [allMsg] = useAllMsg();
-
-    // Get this user's recent posts
-    const myRecentPosts = Array.isArray(allMsg)
-        ? [...allMsg]
-            .filter(post => post.email === user?.email)
-            .sort((a, b) => new Date(b.postTime) - new Date(a.postTime))
-            .slice(0, 3)
-        : [];
+    const { myPosts } = useMyPosts();
+    const myRecentPosts = myPosts.slice(0, 3);
 
     const superAdminActions = [
         {

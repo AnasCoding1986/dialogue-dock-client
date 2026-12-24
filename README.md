@@ -31,7 +31,6 @@ DialogueDock's client is a **React + Vite** single-page application that powers 
 | **Post Details** | Read full posts with threaded comments |
 | **Announcements** | View pinned community announcements |
 | **Search** | Find posts by keyword or tag |
-| **Testimonials** | Community highlights and platform stats |
 
 ### 🔐 Authentication
 | Feature | Description |

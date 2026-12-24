@@ -44,7 +44,7 @@ const SingleMsgDetails = () => {
     const shareModalRef = useRef(null);
 
     const { data: comments = [], refetch } = useQuery({
-        queryKey: ['comments', _id],
+        queryKey: ['comments', _id, user?.email],
         queryFn: async () => {
             const res = await axiosSecure.get(`/comments?postId=${_id}`);
             return res.data;
@@ -86,7 +86,6 @@ const SingleMsgDetails = () => {
 
         const commentData = {
             text: trimmedText,
-            userEmail: user.email,
             userName: user.displayName,
             userPhoto: user.photoURL,
             postTitle: title,
@@ -107,12 +106,6 @@ const SingleMsgDetails = () => {
                     });
                     setCommentText("");
                     textareaRef.current.style.height = "auto";
-                    axiosSecure.patch(`/allMsg/commentsCount/${_id}`)
-                        .then(res => {
-                            if (res.data.modifiedCount > 0) {
-                                // console.log("Comments count updated");
-                            }
-                        });
                     refetch();
                     closeModal();
                 }
@@ -145,7 +138,6 @@ const SingleMsgDetails = () => {
 
         const replyData = {
             text: trimmedText,
-            userEmail: user.email,
             userName: user.displayName,
             userPhoto: user.photoURL,
             postTitle: title,
@@ -439,7 +431,7 @@ const SingleMsgDetails = () => {
                                 >
                                     {replyingTo === comment._id ? "Cancel Reply" : "Reply"}
                                 </button>
-                                {(user?.email === comment.userEmail || isAdmin) && (
+                                {(comment.isMine || isAdmin) && (
                                     <button
                                         className="text-sm text-red-500 hover:text-red-700 flex items-center gap-1"
                                         onClick={() => handleDeleteComment(comment._id)}
@@ -485,7 +477,7 @@ const SingleMsgDetails = () => {
                                             </div>
                                             <p className="text-gray-700 mb-3">{reply.text}</p>
                                             <div className="flex items-center gap-4">
-                                                {(user?.email === reply.userEmail || isAdmin) && (
+                                                {(reply.isMine || isAdmin) && (
                                                     <button
                                                         className="text-xs font-semibold text-red-400 hover:text-red-600 flex items-center gap-1.5 transition-colors"
                                                         onClick={() => handleDeleteComment(reply._id)}

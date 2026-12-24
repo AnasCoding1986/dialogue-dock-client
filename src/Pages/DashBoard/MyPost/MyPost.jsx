@@ -1,30 +1,15 @@
-import { useState, useEffect } from 'react';
 import { FaRegComment, FaCalendarAlt } from 'react-icons/fa';
 import { MdDelete } from 'react-icons/md';
 import { BiUpvote, BiDownvote } from 'react-icons/bi';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import useAuth from "../../../Hooks/useAuth";
+import useMyPosts from "../../../Hooks/useMyPosts";
 import useAxiosSecure from '../../../Hooks/useAxiosSecure';
 import Swal from 'sweetalert2';
 
 const MyPost = () => {
-    const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
-    const [allMsg, setAllMsg] = useState([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        axiosSecure.get('/allMsg')
-            .then(res => {
-                setAllMsg(res.data.messages);
-                setLoading(false);
-            })
-            .catch(err => {
-                console.error(err);
-                setLoading(false);
-            });
-    }, [axiosSecure]);
+    const { myPosts, isPending: loading, refetch } = useMyPosts();
 
     const handleDelete = (id, title) => {
         Swal.fire({
@@ -40,8 +25,7 @@ const MyPost = () => {
                 axiosSecure.delete(`/allMsg/${id}`)
                     .then(res => {
                         if (res.data.deletedCount > 0) {
-                            const remaining = allMsg.filter(msg => msg._id !== id);
-                            setAllMsg(remaining);
+                            refetch();
                             Swal.fire({
                                 title: "Deleted!",
                                 text: "Your post has been deleted.",
@@ -55,8 +39,6 @@ const MyPost = () => {
             }
         });
     };
-
-    const myPosts = allMsg.filter(myPost => myPost.email === user.email);
 
     if (loading) {
         return (

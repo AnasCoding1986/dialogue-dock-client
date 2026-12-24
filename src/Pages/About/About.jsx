@@ -3,13 +3,9 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
     HiOutlineUserGroup,
-    HiOutlineRocketLaunch,
-    HiOutlineChartBar,
-    HiOutlineHeart,
     HiOutlineChatBubbleLeftRight,
     HiOutlineLightBulb,
     HiOutlineGlobeAlt,
-    HiOutlineBolt,
     HiOutlineArrowRight,
     HiOutlineSparkles,
 } from 'react-icons/hi2';
@@ -20,13 +16,6 @@ const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, tra
 
 const About = () => {
     /* ── data ── */
-    const stats = [
-        { icon: HiOutlineUserGroup, value: '10,000+', label: 'Active Members' },
-        { icon: HiOutlineRocketLaunch, value: '50,000+', label: 'Posts Shared' },
-        { icon: HiOutlineChartBar, value: '95%', label: 'Satisfaction' },
-        { icon: HiOutlineHeart, value: '24/7', label: 'Support' },
-    ];
-
     const values = [
         {
             title: 'Open Dialogue',
@@ -57,7 +46,7 @@ const About = () => {
     const timeline = [
         { year: '2023', title: 'The Idea', desc: 'DialogueDock was conceived as a platform for meaningful online discourse.' },
         { year: '2024', title: 'Launch', desc: 'We launched with real-time discussions, rich editing, and a passionate early community.' },
-        { year: '2025', title: 'Growth', desc: 'Scaled to 10,000+ members with categories, membership tiers, and smart features.' },
+        { year: '2025', title: 'Growth', desc: 'Added categories, membership tiers, and role-based moderation.' },
         { year: 'Next', title: 'The Future', desc: 'AI-powered insights, mobile apps, and deeper community tools on the horizon.' },
     ];
 
@@ -104,33 +93,6 @@ const About = () => {
                         Join Our Community
                         <HiOutlineArrowRight />
                     </Link>
-                </motion.div>
-            </section>
-
-            {/* ═══════ Stats ═══════ */}
-            <section className="relative bg-white py-0">
-                <motion.div
-                    className="max-w-5xl mx-auto px-5 -mt-14 relative z-20"
-                    variants={stagger}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                >
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        {stats.map((s, i) => (
-                            <motion.div
-                                key={i}
-                                variants={fadeUp}
-                                className="bg-white rounded-2xl border border-gray-100 shadow-glass-lg p-6 text-center hover:shadow-xl transition-shadow"
-                            >
-                                <div className="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center mx-auto mb-3">
-                                    <s.icon className="text-2xl text-secondary" />
-                                </div>
-                                <h3 className="text-2xl md:text-3xl font-bold text-primary font-montserrat">{s.value}</h3>
-                                <p className="text-gray-400 text-xs mt-1 font-medium">{s.label}</p>
-                            </motion.div>
-                        ))}
-                    </div>
                 </motion.div>
             </section>
 
