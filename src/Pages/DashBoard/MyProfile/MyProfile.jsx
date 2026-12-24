@@ -6,20 +6,16 @@ import useAuth from "../../../Hooks/useAuth";
 import useAxiosSecure from "../../../Hooks/useAxiosSecure";
 import gold from "../../../assets/images/badge/goldBadge.jpg";
 import silver from "../../../assets/images/badge/silverBadge.jpg";
-import useAllMsg from "../../../Hooks/useAllMsg";
+import useMyPosts from "../../../Hooks/useMyPosts";
 import SingleMsg from "../../Home/AllMsg/SingleMsg";
 
 const MyProfile = () => {
 
-    const [allMsg] = useAllMsg();
+    const { myPosts } = useMyPosts();
     const { user } = useAuth();
 
-    const myPosts = allMsg.filter(myPost => myPost.email === user.email);
-
-    // Sort posts by createdAt date in descending order and slice the first three
-    const recentPosts = myPosts
-        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-        .slice(0, 3);
+    // Already newest first
+    const recentPosts = myPosts.slice(0, 3);
 
     const axiosSecure = useAxiosSecure();
 
