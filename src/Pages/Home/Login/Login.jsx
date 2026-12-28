@@ -5,15 +5,13 @@ import { Helmet } from 'react-helmet-async';
 import Swal from 'sweetalert2';
 import useAuth from '../../../Hooks/useAuth';
 import SocialLogin from '../../../Components/SectionTitle/SocialLogin/SocialLogin';
-import useAxiosPublic from '../../../Hooks/useAxiosPublic';
 
 
 const Login = () => {
 
     const [disabled, setDisabled] = useState(true);
-    const axiosPublic = useAxiosPublic();
 
-    const { signIn } = useAuth();
+    const { signIn, saveUser } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -31,15 +29,8 @@ const Login = () => {
 
         signIn(email, password)
             .then(res => {
-                const user = res.user;
-                const userInfo = {
-                    name: user.displayName,
-                    email: user.email,
-                    photo: user.photoURL
-                }
-
                 // Save/update user in database
-                axiosPublic.post('/users', userInfo)
+                saveUser(res.user)
                     .then(res => {
                         console.log('User saved to database:', res.data);
                     })

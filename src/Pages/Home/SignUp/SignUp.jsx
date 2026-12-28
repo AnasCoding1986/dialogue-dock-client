@@ -3,12 +3,9 @@ import { useForm } from "react-hook-form";
 import { Helmet } from "react-helmet-async";
 import Swal from "sweetalert2";
 import useAuth from "../../../Hooks/useAuth";
-import useAxiosPublic from "../../../Hooks/useAxiosPublic";
 import SocialLogin from "../../../Components/SectionTitle/SocialLogin/SocialLogin";
 
 const SignUp = () => {
-
-    const axiosPublic = useAxiosPublic();
 
     const {
         register,
@@ -17,7 +14,7 @@ const SignUp = () => {
         reset
     } = useForm();
 
-    const { createUser, updateUserProfile } = useAuth();
+    const { createUser, updateUserProfile, saveUser } = useAuth();
     const navigate = useNavigate();
 
     const onSubmit = (data) => {
@@ -29,26 +26,20 @@ const SignUp = () => {
                     .then(() => {
                         console.log('User profile updated');
                         // create user entry in the database
-                        const userInfo = {
-                            name: data.name,
-                            email: data.email,
-                            photo: data.photoUrl
-                        }
-                        axiosPublic.post('/users', userInfo)
-                            .then(res => {
-                                if (res.data.insertedId) {
-                                    reset();
-                                    Swal.fire({
-                                        position: "top-end",
-                                        icon: "success",
-                                        title: "Account created successfully!",
-                                        showConfirmButton: false,
-                                        timer: 1500
-                                    });
-                                    setTimeout(() => {
-                                        navigate('/');
-                                    }, 500);
-                                }
+                        saveUser(loggedUser, { name: data.name, photo: data.photoUrl })
+                            .then(() => {
+                                // Signing in may already have created the record, so any success counts.
+                                reset();
+                                Swal.fire({
+                                    position: "top-end",
+                                    icon: "success",
+                                    title: "Account created successfully!",
+                                    showConfirmButton: false,
+                                    timer: 1500
+                                });
+                                setTimeout(() => {
+                                    navigate('/');
+                                }, 500);
                             })
                             .catch(err => {
                                 console.error('Error saving user:', err);

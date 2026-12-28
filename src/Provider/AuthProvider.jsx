@@ -46,6 +46,17 @@ const AuthProvider = ({ children }) => {
         });
     }
 
+    // Saves the user in the database. The server takes the email from the ID token.
+    const saveUser = async (firebaseUser, { name, photo } = {}) => {
+        const idToken = await firebaseUser.getIdToken();
+        return axiosPublic.post('/users', {
+            idToken,
+            email: firebaseUser.email,
+            name: name || firebaseUser.displayName,
+            photo: photo || firebaseUser.photoURL
+        });
+    }
+
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, async currentUser => {
             if (currentUser) {
@@ -79,6 +90,7 @@ const AuthProvider = ({ children }) => {
         signIn,
         logOut,
         updateUserProfile,
+        saveUser,
         signInWithGoogle
     }
 
