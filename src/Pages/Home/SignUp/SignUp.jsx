@@ -124,9 +124,9 @@ const SignUp = () => {
                                 <label className="label py-1">
                                     <span className="label-text font-medium text-gray-700">Password</span>
                                 </label>
-                                <input {...register("password", { required: true, minLength: 4, maxLength: 20 })} type="password" name='password' placeholder="••••••••" className="input input-bordered input-primary w-full bg-gray-50" />
+                                <input {...register("password", { required: true, minLength: 6, maxLength: 20 })} type="password" name='password' placeholder="••••••••" className="input input-bordered input-primary w-full bg-gray-50" />
                                 {errors.password?.type === "required" && <p className="text-red-500 text-xs mt-1">Password is required</p>}
-                                {errors.password?.type === "minLength" && <p className="text-red-500 text-xs mt-1">At least 4 characters</p>}
+                                {errors.password?.type === "minLength" && <p className="text-red-500 text-xs mt-1">At least 6 characters</p>}
                                 {errors.password?.type === "maxLength" && <p className="text-red-500 text-xs mt-1">Max 20 characters</p>}
                             </div>
                             <div className="form-control mt-6">

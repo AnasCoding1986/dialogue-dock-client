@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { loadCaptchaEnginge, LoadCanvasTemplate, validateCaptcha } from 'react-simple-captcha';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -10,8 +10,9 @@ import SocialLogin from '../../../Components/SectionTitle/SocialLogin/SocialLogi
 const Login = () => {
 
     const [disabled, setDisabled] = useState(true);
+    const emailRef = useRef(null);
 
-    const { signIn, saveUser } = useAuth();
+    const { signIn, saveUser, resetPassword } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -61,6 +62,37 @@ const Login = () => {
                     text: err.message || "Invalid email or password",
                 });
             });
+    }
+
+    const handleForgotPassword = async () => {
+        const { value: email } = await Swal.fire({
+            title: "Reset your password",
+            input: "email",
+            inputLabel: "Enter the email of your account",
+            inputValue: emailRef.current.value,
+            showCancelButton: true,
+            confirmButtonText: "Send reset email",
+        });
+        if (!email) return;
+
+        try {
+            await resetPassword(email);
+        } catch (err) {
+            if (err.code === 'auth/network-request-failed') {
+                Swal.fire({
+                    icon: "error",
+                    title: "No connection",
+                    text: "Please check your internet connection and try again.",
+                });
+                return;
+            }
+            // Any other error gets the message below, so nobody can find out which emails have an account.
+        }
+        Swal.fire({
+            icon: "info",
+            title: "Check your email",
+            text: "If this email has an account, we sent a link to reset the password. Please also check your spam folder. If nothing arrives, try again later.",
+        });
     }
 
     // const handleGoogleSignIn = () => {
@@ -117,13 +149,14 @@ const Login = () => {
                                 <label className="label">
                                     <span className="label-text font-medium text-gray-700">Email</span>
                                 </label>
-                                <input type="email" name='email' placeholder="Enter your email" className="input input-bordered input-primary w-full bg-gray-50" required />
+                                <input ref={emailRef} type="email" name='email' placeholder="Enter your email" className="input input-bordered input-primary w-full bg-gray-50" required />
                             </div>
                             <div className="form-control">
                                 <label className="label">
                                     <span className="label-text font-medium text-gray-700">Password</span>
                                 </label>
                                 <input type="password" name='password' placeholder="Enter your password" className="input input-bordered input-primary w-full bg-gray-50" required />
+                                <button type="button" onClick={handleForgotPassword} className="self-end mt-2 text-sm text-secondary font-medium hover:underline">Forgot password?</button>
                             </div>
                             <div className="form-control">
                                 <label className="label">

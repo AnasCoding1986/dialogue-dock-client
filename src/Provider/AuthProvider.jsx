@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState } from "react";
-import { GoogleAuthProvider, createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
+import { GoogleAuthProvider, createUserWithEmailAndPassword, getAuth, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
 import { app } from "../Firebase/firebase.config";
 import useAxiosPublic from '../Hooks/useAxiosPublic';
 
@@ -34,6 +34,10 @@ const AuthProvider = ({ children }) => {
     const logOut = () => {
         setLoading(true);
         return signOut(auth)
+    }
+
+    const resetPassword = (email) => {
+        return sendPasswordResetEmail(auth, email);
     }
 
     const updateUserProfile = (name, photo) => {
@@ -89,6 +93,7 @@ const AuthProvider = ({ children }) => {
         createUser,
         signIn,
         logOut,
+        resetPassword,
         updateUserProfile,
         saveUser,
         signInWithGoogle
