@@ -44,7 +44,8 @@ const CheckoutForm = () => {
     const saveMembership = async (paymentIntentId) => {
         for (const delay of [1000, 2000, 4000, null]) {
             try {
-                await axiosSecure.patch(`/users/${user.email}`, { paymentIntentId });
+                // keepPage: stay here even if the session ends, so the payment ID is not lost
+                await axiosSecure.patch(`/users/${user.email}`, { paymentIntentId }, { keepPage: true });
                 return true;
             } catch (err) {
                 console.error('Error updating membership:', err);
