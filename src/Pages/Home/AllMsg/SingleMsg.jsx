@@ -53,10 +53,13 @@ const SingleMsg = ({ singleMsg, onDelete }) => {
             setLocalVoteCount(prev => prev + 1);
             setIsUpvoted(true);
 
-            axiosSecure.patch(`/allMsg/upvote/${_id}`).catch(() => {
-                // Revert if failed
+            axiosSecure.patch(`/allMsg/upvote/${_id}`).then(res => {
+                // Changing a downvote to an upvote moves the total by two
+                if (res.data.moved) setLocalVoteCount(prev => prev + 1);
+            }).catch(error => {
+                // Revert if failed. 409 means the user upvoted this post earlier.
                 setLocalVoteCount(prev => prev - 1);
-                setIsUpvoted(false);
+                setIsUpvoted(error.response?.status === 409);
             });
         }
     };

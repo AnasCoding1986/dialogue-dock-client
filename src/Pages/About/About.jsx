@@ -82,7 +82,7 @@ const About = () => {
                     </h1>
 
                     <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
-                        DialogueDock is more than a discussion platform—it's a vibrant
+                        DialogueDock is more than a discussion platform—it&apos;s a vibrant
                         community where ideas spark, connections form, and voices are heard.
                     </p>
 
@@ -117,7 +117,7 @@ const About = () => {
                         {[
                             <>DialogueDock was born from a simple belief: <strong className="text-primary">meaningful conversations change the world</strong>. In an era of echo chambers and divisive discourse, we created a space where diverse voices engage in respectful, enriching dialogue.</>,
                             <>Our platform leverages cutting-edge technology—<strong className="text-primary">real-time updates</strong>, <strong className="text-primary">rich text editing</strong>, and <strong className="text-primary">intelligent categorization</strong>—to make your experience seamless and engaging. But technology is just the vessel; our true strength lies in our community.</>,
-                            <>Whether you're here to share knowledge, seek advice, or simply connect with like-minded individuals, DialogueDock is your harbor in the vast ocean of online discourse.</>,
+                            <>Whether you&apos;re here to share knowledge, seek advice, or simply connect with like-minded individuals, DialogueDock is your harbor in the vast ocean of online discourse.</>,
                         ].map((text, i) => (
                             <motion.p
                                 key={i}

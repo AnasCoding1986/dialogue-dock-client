@@ -1,26 +1,16 @@
 import { FcGoogle } from "react-icons/fc";
 import useAuth from "../../../Hooks/useAuth";
 import { useNavigate } from "react-router-dom";
-import useAxiosPublic from "../../../Hooks/useAxiosPublic";
 
 const SocialLogin = () => {
 
-    const { signInWithGoogle } = useAuth();
+    const { signInWithGoogle, saveUser } = useAuth();
     const navigate = useNavigate();
-    const axiosPublic = useAxiosPublic();
 
     const handleGoogleSignIn = () => {
         signInWithGoogle()
             .then(res => {
-                console.log(res);
-                const userInfo = {
-                    email: res.user?.email,
-                    name: res.user?.displayName,
-                    photo: res.user?.photoURL,
-                }
-                console.log('Google user info:', userInfo);
-
-                axiosPublic.post('/users', userInfo)
+                saveUser(res.user)
                     .then(res => {
                         console.log('User saved:', res.data);
                     })

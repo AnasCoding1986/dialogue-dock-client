@@ -44,7 +44,7 @@ const NotFound = () => {
                             Oops! Page Not Found
                         </h2>
                         <p className="text-xl text-gray-600 mb-8 max-w-md mx-auto">
-                            The page you're looking for seems to have sailed away. Let's get you back on course!
+                            The page you&apos;re looking for seems to have sailed away. Let&apos;s get you back on course!
                         </p>
                     </motion.div>
 

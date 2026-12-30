@@ -222,7 +222,7 @@ const AddPost = () => {
                     <ul className="text-xs text-amber-700 space-y-0.5 list-disc list-inside">
                       <li>Be respectful — no hate speech, harassment, or personal attacks</li>
                       <li>No spam, misleading content, or self-promotion</li>
-                      <li>Respect others' privacy — don't share personal information</li>
+                      <li>Respect others&apos; privacy — don&apos;t share personal information</li>
                       <li>Stay on topic and contribute constructively</li>
                     </ul>
                     <p className="text-xs text-amber-600 mt-2 italic">Violating these rules may result in post removal or account action.</p>
@@ -332,7 +332,7 @@ const AddPost = () => {
             <div className="card-body text-center p-10">
               <div className="text-6xl mb-4">⚠️</div>
               <h2 className="text-2xl font-bold text-gray-700 mb-4">Post Limit Reached</h2>
-              <p className="text-gray-500 mb-6">You've posted {msgCount} times. Become a member to enjoy unlimited posting privileges and premium features!</p>
+              <p className="text-gray-500 mb-6">You&apos;ve posted {msgCount} times. Become a member to enjoy unlimited posting privileges and premium features!</p>
               <button className="btn btn-secondary w-full text-white font-bold shadow-lg hover:shadow-secondary/30 transition-all" onClick={handleBecomeMember}>✨ Upgrade Membership</button>
             </div>
           )}

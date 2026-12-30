@@ -3,12 +3,9 @@ import { useForm } from "react-hook-form";
 import { Helmet } from "react-helmet-async";
 import Swal from "sweetalert2";
 import useAuth from "../../../Hooks/useAuth";
-import useAxiosPublic from "../../../Hooks/useAxiosPublic";
 import SocialLogin from "../../../Components/SectionTitle/SocialLogin/SocialLogin";
 
 const SignUp = () => {
-
-    const axiosPublic = useAxiosPublic();
 
     const {
         register,
@@ -17,7 +14,7 @@ const SignUp = () => {
         reset
     } = useForm();
 
-    const { createUser, updateUserProfile } = useAuth();
+    const { createUser, updateUserProfile, saveUser } = useAuth();
     const navigate = useNavigate();
 
     const onSubmit = (data) => {
@@ -29,26 +26,20 @@ const SignUp = () => {
                     .then(() => {
                         console.log('User profile updated');
                         // create user entry in the database
-                        const userInfo = {
-                            name: data.name,
-                            email: data.email,
-                            photo: data.photoUrl
-                        }
-                        axiosPublic.post('/users', userInfo)
-                            .then(res => {
-                                if (res.data.insertedId) {
-                                    reset();
-                                    Swal.fire({
-                                        position: "top-end",
-                                        icon: "success",
-                                        title: "Account created successfully!",
-                                        showConfirmButton: false,
-                                        timer: 1500
-                                    });
-                                    setTimeout(() => {
-                                        navigate('/');
-                                    }, 500);
-                                }
+                        saveUser(loggedUser, { name: data.name, photo: data.photoUrl })
+                            .then(() => {
+                                // Signing in may already have created the record, so any success counts.
+                                reset();
+                                Swal.fire({
+                                    position: "top-end",
+                                    icon: "success",
+                                    title: "Account created successfully!",
+                                    showConfirmButton: false,
+                                    timer: 1500
+                                });
+                                setTimeout(() => {
+                                    navigate('/');
+                                }, 500);
                             })
                             .catch(err => {
                                 console.error('Error saving user:', err);
@@ -133,9 +124,9 @@ const SignUp = () => {
                                 <label className="label py-1">
                                     <span className="label-text font-medium text-gray-700">Password</span>
                                 </label>
-                                <input {...register("password", { required: true, minLength: 4, maxLength: 20 })} type="password" name='password' placeholder="••••••••" className="input input-bordered input-primary w-full bg-gray-50" />
+                                <input {...register("password", { required: true, minLength: 6, maxLength: 20 })} type="password" name='password' placeholder="••••••••" className="input input-bordered input-primary w-full bg-gray-50" />
                                 {errors.password?.type === "required" && <p className="text-red-500 text-xs mt-1">Password is required</p>}
-                                {errors.password?.type === "minLength" && <p className="text-red-500 text-xs mt-1">At least 4 characters</p>}
+                                {errors.password?.type === "minLength" && <p className="text-red-500 text-xs mt-1">At least 6 characters</p>}
                                 {errors.password?.type === "maxLength" && <p className="text-red-500 text-xs mt-1">Max 20 characters</p>}
                             </div>
                             <div className="form-control mt-6">

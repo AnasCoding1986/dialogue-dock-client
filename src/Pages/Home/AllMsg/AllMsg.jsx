@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import SectionTitle from '../../../Components/SectionTitle/SectionTitle';
 import SingleMsg from './SingleMsg';
 import usePaginatedPosts from '../../../Hooks/usePaginatedPosts';
 import useAxiosPublic from '../../../Hooks/useAxiosPublic';

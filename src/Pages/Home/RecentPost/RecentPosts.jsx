@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import SectionTitle from '../../../Components/SectionTitle/SectionTitle';
 import useAllMsg from '../../../Hooks/useAllMsg';
 import SingleMsg from '../AllMsg/SingleMsg';

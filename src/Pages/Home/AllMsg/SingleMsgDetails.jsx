@@ -173,6 +173,16 @@ const SingleMsgDetails = () => {
             });
     };
 
+    const showAlreadyVoted = (vote) => {
+        Swal.fire({
+            position: "top-end",
+            icon: "info",
+            title: `You have already ${vote} this post`,
+            showConfirmButton: false,
+            timer: 2000
+        });
+    };
+
     const handleUpVote = () => {
         axiosSecure.patch(`/allMsg/upvote/${_id}`)
             .then(res => {
@@ -180,13 +190,17 @@ const SingleMsgDetails = () => {
                     Swal.fire({
                         position: "top-end",
                         icon: "success",
-                        title: "UpVote increased by one",
+                        title: res.data.moved ? "Your vote was changed to an upvote" : "UpVote increased by one",
                         showConfirmButton: false,
                         timer: 1500
                     });
                 }
             })
             .catch(error => {
+                if (error.response?.status === 409) {
+                    showAlreadyVoted("upvoted");
+                    return;
+                }
                 console.error("Error upvoting:", error);
                 Swal.fire({
                     position: "top-end",
@@ -205,13 +219,17 @@ const SingleMsgDetails = () => {
                     Swal.fire({
                         position: "top-end",
                         icon: "success",
-                        title: "DownVote increased by one",
+                        title: res.data.moved ? "Your vote was changed to a downvote" : "DownVote increased by one",
                         showConfirmButton: false,
                         timer: 1500
                     });
                 }
             })
             .catch(error => {
+                if (error.response?.status === 409) {
+                    showAlreadyVoted("downvoted");
+                    return;
+                }
                 console.error("Error downvoting:", error);
                 Swal.fire({
                     position: "top-end",
