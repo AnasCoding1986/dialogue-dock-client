@@ -123,7 +123,7 @@ const AddPost = () => {
                             <ul className="text-xs text-amber-700 space-y-0.5 list-disc list-inside">
                                 <li>Be respectful — no hate speech, harassment, or personal attacks</li>
                                 <li>No spam, misleading content, or self-promotion</li>
-                                <li>Respect others' privacy — don't share personal information</li>
+                                <li>Respect others&apos; privacy — don&apos;t share personal information</li>
                                 <li>Stay on topic and contribute constructively</li>
                             </ul>
                             <p className="text-xs text-amber-600 mt-2 italic">Violating these rules may result in post removal or account action.</p>

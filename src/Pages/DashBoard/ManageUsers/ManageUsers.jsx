@@ -93,7 +93,7 @@ const ManageUsers = () => {
             
             {/* Mobile Card View */}
             <div className="md:hidden space-y-3 p-2">
-                {users.map((user, index) => (
+                {users.map((user) => (
                     <div key={user._id} className="bg-white rounded-xl border border-gray-100 p-4 shadow-sm">
                         <div className="flex items-start justify-between mb-3 gap-2">
                             <div className="min-w-0">

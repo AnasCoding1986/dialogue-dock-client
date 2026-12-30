@@ -39,7 +39,7 @@ const PostTeaser = () => {
                         to="/dashboard/addpost"
                         className="flex-grow bg-gray-50/80 hover:bg-white text-gray-500 py-3.5 px-6 rounded-full text-left transition-all duration-300 font-medium text-sm border border-gray-200 hover:border-secondary/40 hover:shadow-md group-hover/teaser:ring-4 group-hover/teaser:ring-secondary/5"
                     >
-                        What's on your mind, {user?.displayName?.split(' ')[0]}?
+                        What&apos;s on your mind, {user?.displayName?.split(' ')[0]}?
                     </Link>
                 </div>
 

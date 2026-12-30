@@ -105,7 +105,7 @@ const Membership = () => {
                                     <div className="w-full text-center py-4 rounded-xl bg-green-50 border border-green-200">
                                         <span className="flex items-center justify-center gap-2 text-green-600 font-bold">
                                             <HiOutlineCheckCircle className="text-xl" />
-                                            You're a Gold Member!
+                                            You&apos;re a Gold Member!
                                         </span>
                                     </div>
                                 ) : (

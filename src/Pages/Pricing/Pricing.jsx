@@ -71,7 +71,7 @@ const Pricing = () => {
                         Choose Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-white">Plan</span>
                     </h1>
                     <p className="text-xl text-gray-200 max-w-2xl mx-auto">
-                        Start free, upgrade when you're ready. All plans include our core features.
+                        Start free, upgrade when you&apos;re ready. All plans include our core features.
                     </p>
                 </motion.div>
             </div>

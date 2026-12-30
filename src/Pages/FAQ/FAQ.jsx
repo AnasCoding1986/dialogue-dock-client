@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { FaChevronDown, FaQuestion } from 'react-icons/fa';
 
-const FAQ = () => {
+const Faq = () => {
     const [openIndex, setOpenIndex] = useState(null);
 
     const faqs = [
@@ -219,7 +219,7 @@ const FAQ = () => {
                 >
                     <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">Still Need Help?</h2>
                     <p className="text-xl text-gray-700 mb-8 max-w-2xl mx-auto">
-                        Can't find what you're looking for? Our support team is here to help!
+                        Can&apos;t find what you&apos;re looking for? Our support team is here to help!
                     </p>
                     <a
                         href="mailto:support@dialoguedock.com"
@@ -233,4 +233,4 @@ const FAQ = () => {
     );
 };
 
-export default FAQ;
+export default Faq;
